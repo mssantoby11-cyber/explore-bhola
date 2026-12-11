@@ -1,0 +1,6 @@
+'use client';
+import { useState } from 'react';
+import { ArrowUpRight, BedDouble, Hospital, Landmark, ShieldCheck, Ship, University, Utensils } from 'lucide-react';
+import { categories, copy, Language } from '@/lib/content';
+const icons=[Landmark,BedDouble,Utensils,Ship,University,Hospital,ShieldCheck];
+export default function Categories({language}:{language:Language}) { const t=copy[language]; const [selected,setSelected]=useState<number|null>(null); return <section id="categories" className="section categories-section"><div className="container"><div className="section-head"><div><div className="eyebrow"><span/>{t.categoriesLabel}</div><h2>{t.categoriesTitle}</h2><p>{t.categoriesText}</p></div></div><div className="category-grid">{categories.map((category,i)=>{const Icon=icons[i];return <button key={category.en} className={'category-card '+(selected===i?'selected':'')} onClick={()=>setSelected(i)} aria-pressed={selected===i}><span className="category-icon"><Icon size={23}/></span><strong>{category[language]}</strong><ArrowUpRight className="category-arrow" size={16}/></button>})}</div>{selected!==null&&<p className="category-notice" role="status"><strong>{categories[selected][language]}:</strong> {t.categoryNotice}</p>}</div></section> }
