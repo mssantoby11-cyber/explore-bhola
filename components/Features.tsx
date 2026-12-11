@@ -1,0 +1,3 @@
+import { CreditCard, Headphones, ShieldCheck, Store } from 'lucide-react';
+import { copy, Language } from '@/lib/content';
+export default function Features({language}:{language:Language}) {const t=copy[language]; const icons=[Headphones,ShieldCheck,CreditCard,Store];return <section className="features-section"><div className="container"><div className="center-heading"><div className="eyebrow centered"><span></span>{t.whyLabel}<span></span></div><h2>{t.whyTitle}</h2><p>{t.whyText}</p></div><div className="feature-grid">{t.features.map(([title,body],i)=>{const Icon=icons[i];return <div className="feature" key={title}><div className="feature-icon"><Icon size={25} strokeWidth={1.5}/></div><h3>{title}</h3><p>{body}</p></div>})}</div></div></section>}
